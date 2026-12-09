@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {"fill": "#past-gpa", "value": "3.8"},
+    {"fill": "#past-units", "value": "40"},
+    {"fill": "#su-left", "value": "20"},
+    {"fill": "#courses .course-row:nth-child(1) .c-name", "value": "MA1521"},
+    {"select": "#courses .course-row:nth-child(1) .c-grade", "value": "B-"},
+    {"fill": "#courses .course-row:nth-child(2) .c-name", "value": "GEA1000"},
+    {"select": "#courses .course-row:nth-child(2) .c-grade", "value": "C+"},
+    {"fill": "#courses .course-row:nth-child(3) .c-name", "value": "CS1231S"},
+    {"select": "#courses .course-row:nth-child(3) .c-grade", "value": "A-"},
+    {"click": "#tool-form > button[type=submit]"},
+    {"expect_text": "#result-value", "contains": "3.86"},
+    {"expect_text": "#result-verdict", "contains": "S/U MA1521 (B-) and GEA1000 (C+)"}
+  ]
+}

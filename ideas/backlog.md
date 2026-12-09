@@ -38,7 +38,7 @@ So the scoring leans hard on **reach** (a community we can post into ourselves) 
 - risks: PayNow QR string must be checked by scanning with at least two bank apps before launch; never handle money, only generate the code
 
 ## NUS S/U decision helper
-- status: ready
+- status: built (nus-su-calculator)
 - who: NUS undergrads deciding which courses to S/U right after results release
 - pain: students try combinations by hand in GPA calculators; NUS's own advice describes doing exactly that ([NUS Provost blog](https://blog.nus.edu.sg/provost/2014/12))
 - evidence: several generic NUS GPA calculators exist ([NUS official](https://inetapps.nus.edu.sg/capcalc/cap_calculator.aspx), [gpacalc](https://gpacalc-89z.pages.dev/schools/nus/), [smartcalculator.sg](https://www.smartcalculator.sg/education/gpa-calculator-nus)), which proves the search demand. None found that answers "given my grades and remaining S/U units, which ones should I S/U?"

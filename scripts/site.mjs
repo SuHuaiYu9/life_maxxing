@@ -212,6 +212,18 @@ function rebuild() {
   );
   writeFileSync(p('public/robots.txt'), `User-agent: *\nDisallow: /ingest/\n\nSitemap: https://${s.domain}/sitemap.xml\n`);
 
+  // Keep every tool page in step with site.json (domain in canonical/OG/JSON-LD URLs, brand name).
+  for (const t of tools) {
+    const file = p('public', t.slug, 'index.html');
+    if (!existsSync(file)) continue;
+    const before = readFileSync(file, 'utf8');
+    const after = before
+      .replace(new RegExp(`https://[^/"\\s]+/${t.slug}/`, 'g'), `https://${s.domain}/${t.slug}/`)
+      .replace(/(<a class="brand" href="\/">)[^<]*(<\/a>)/, `$1${escapeHtml(s.name)}$2`)
+      .replace(/ \| [^<|]*<\/title>/, ` | ${escapeHtml(s.name)}</title>`);
+    if (after !== before) writeFileSync(file, after);
+  }
+
   const links = readJson('src/links.json');
   for (const [code, target] of Object.entries(links)) {
     const slug = target.split('/')[1];
