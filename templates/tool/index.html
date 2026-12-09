@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}: {{TITLE_SUFFIX}} | {{SITE_NAME}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="https://{{DOMAIN}}/{{SLUG}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{NAME}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="https://{{DOMAIN}}/{{SLUG}}/">
+  <meta name="theme-color" content="#f3f5f8">
+  <link rel="preload" href="/shared/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/site.css">
+  <script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body data-tool="{{SLUG}}">
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="/">{{SITE_NAME}}</a>
+    </header>
+
+    <main>
+      <h1>{{NAME}}</h1>
+      <p class="lede">{{DESCRIPTION}}</p>
+
+      <!-- TOOL UI: replace the example fields below with the real inputs. Keep it to one job. -->
+      <form class="panel" id="tool-form" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="total">Total</label>
+            <input id="total" name="total" type="number" inputmode="decimal" min="0" step="any" placeholder="120">
+          </div>
+          <div class="field">
+            <label for="people">People</label>
+            <input id="people" name="people" type="number" inputmode="numeric" min="1" step="1" placeholder="4">
+          </div>
+        </div>
+        <p class="field-error" id="form-error" role="alert"></p>
+        <button class="btn btn-block" type="submit">Calculate</button>
+
+        <div class="result" id="result" hidden aria-live="polite">
+          <p class="result-label">Each person pays</p>
+          <p><span class="result-value" id="result-value"></span></p>
+          <p class="result-detail" id="result-detail"></p>
+        </div>
+
+        <!-- Fake door: name ONE specific, believable paid feature and a price. -->
+        <div class="pro" data-pro data-price="{{PRICE}}" data-feature="{{PRO_FEATURE}}"></div>
+      </form>
+      <!-- /TOOL UI -->
+
+      <section class="explain">
+        <h2>How it works</h2>
+        <p>Explain the method in two or three plain sentences. Name the formula or rule the tool uses, so people can trust the number.</p>
+
+        <h3>Who this is for</h3>
+        <p>Describe the exact person and situation this helps with.</p>
+
+        <h3>Common questions</h3>
+        <p>Answer the two or three questions people actually ask in the threads found during research.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <form data-feedback></form>
+      <nav><a href="/">More free tools</a></nav>
+      <p>Your inputs stay in your browser. We count visits and button clicks to decide what to build next.</p>
+    </footer>
+  </div>
+
+  <script src="/shared/config.js"></script>
+  <script src="/shared/track.js"></script>
+  <script>
+  // TOOL LOGIC: replace the example below. Call Tool.used() when the visitor gets a real result.
+  // Never send what the visitor typed to analytics; send categories or counts only.
+  (function () {
+    var form = document.getElementById('tool-form');
+    var error = document.getElementById('form-error');
+    var result = document.getElementById('result');
+    var value = document.getElementById('result-value');
+    var detail = document.getElementById('result-detail');
+    var money = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var total = parseFloat(form.total.value);
+      var people = parseInt(form.people.value, 10);
+      if (!(total >= 0) || !(people >= 1)) {
+        error.textContent = 'Enter a total of 0 or more and at least 1 person.';
+        return;
+      }
+      error.textContent = '';
+      var each = total / people;
+      value.textContent = money.format(each);
+      detail.textContent = money.format(total) + ' split between ' + people + (people === 1 ? ' person.' : ' people.');
+      result.hidden = false;
+      value.classList.remove('is-fresh');
+      void value.offsetWidth;
+      value.classList.add('is-fresh');
+      Tool.used({ people_bucket: people <= 2 ? '1-2' : people <= 6 ? '3-6' : '7+' });
+    });
+  })();
+  </script>
+</body>
+</html>

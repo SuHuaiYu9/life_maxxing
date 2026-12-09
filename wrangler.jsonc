@@ -1,0 +1,17 @@
+// Cloudflare Worker that serves the static site in ./public.
+// Static files are served directly; the Worker script only runs for
+// requests that don't match a file: the analytics proxy and short links.
+{
+  "name": "toolshed",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "vars": {
+    // "us.i.posthog.com" for PostHog US Cloud, "eu.i.posthog.com" for EU Cloud.
+    "POSTHOG_INGEST_HOST": "us.i.posthog.com"
+  }
+}

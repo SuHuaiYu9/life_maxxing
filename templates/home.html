@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{SITE_NAME}}: small free tools that do one job well</title>
+  <meta name="description" content="Free single-purpose tools that run in your browser. No sign-up.">
+  <link rel="canonical" href="https://{{DOMAIN}}/">
+  <meta name="theme-color" content="#f3f5f8">
+  <link rel="preload" href="/shared/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/shared/site.css">
+</head>
+<body data-tool="home">
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="/">{{SITE_NAME}}</a>
+    </header>
+    <main>
+      <h1>Small tools that do one job well</h1>
+      <p class="lede">Free, no sign-up, and they run in your browser.</p>
+      {{TOOL_LIST}}
+    </main>
+    <footer class="site-footer">
+      <form data-feedback></form>
+      <p>Your inputs stay in your browser. We count visits and button clicks to decide what to build next.</p>
+    </footer>
+  </div>
+  <script src="/shared/config.js"></script>
+  <script src="/shared/track.js"></script>
+</body>
+</html>

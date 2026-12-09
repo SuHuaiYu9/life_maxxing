@@ -1,0 +1,9 @@
+{
+  "tools": {"columns": ["tool","visitors","users","returners_7d","pay_clickers","emails","feedback_count","avg_engaged_seconds","first_tracked_visit"],
+            "results": [["bill-split", 412, 260, 51, 14, 6, 3, 48.2, "2026-11-20T03:12:00Z"],
+                        ["unit-thing", 38, 9, 0, 0, 0, 0, 11.0, "1970-01-01T00:00:00Z"]]},
+  "sources": {"columns": ["tool","source","content","visitors","users","pay_clickers"],
+              "results": [["bill-split","tiktok","hook-b",290,180,9],["bill-split","reddit","personalfinance",80,61,4],["bill-split","direct","",42,19,1]]},
+  "daily": {"columns": ["day","tool","visitors"], "results": [["2026-11-20","bill-split",120]]},
+  "feedback": {"columns": ["timestamp","tool","text"], "results": [["2026-12-01T10:00:00Z","bill-split","Let me add tax and tip separately"]]}
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /ingest/
+
+Sitemap: https://example.com/sitemap.xml
