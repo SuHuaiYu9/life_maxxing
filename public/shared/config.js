@@ -2,5 +2,5 @@
 window.SITE_CONFIG = {
   "name": "Toolshed",
   "domain": "example.com",
-  "posthogKey": ""
+  "posthogKey": "phc_pQPTX6txhHe9TgmHtMCzYDF8tMLc4QwWrkxyZy6tZSiw"
 };
