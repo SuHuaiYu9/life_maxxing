@@ -2,7 +2,7 @@
 // Static files are served directly; the Worker script only runs for
 // requests that don't match a file: the analytics proxy and short links.
 {
-  "name": "toolshed",
+  "name": "life-maxxing",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
   "assets": {

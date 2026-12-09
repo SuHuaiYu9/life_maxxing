@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /ingest/
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://life-maxxing.suhuaiyujacky.workers.dev/sitemap.xml
