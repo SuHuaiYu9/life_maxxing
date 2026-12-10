@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "slug": "nus-su-calculator",
+    "name": "NUS S/U Calculator",
+    "description": "Enter this semester's grades and your S/U units left. See exactly which courses to S/U for the highest GPA.",
+    "title": "which courses to S/U for the best GPA",
+    "short": "su",
+    "price": "$3 one-time",
+    "feature": "Plan your S/U units across every remaining semester to hit a target GPA",
+    "status": "building",
+    "created": "2026-12-09"
+  }
+]
