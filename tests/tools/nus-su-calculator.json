@@ -9,8 +9,12 @@
     {"select": "#courses .course-row:nth-child(2) .c-grade", "value": "C+"},
     {"fill": "#courses .course-row:nth-child(3) .c-name", "value": "CS1231S"},
     {"select": "#courses .course-row:nth-child(3) .c-grade", "value": "A-"},
+    {"fill": "#courses .course-row:nth-child(4) .c-name", "value": "CFG1002"},
+    {"fill": "#courses .course-row:nth-child(4) .c-units", "value": "2"},
+    {"select": "#courses .course-row:nth-child(4) .c-grade", "value": "CS/CU"},
     {"click": "#tool-form > button[type=submit]"},
     {"expect_text": "#result-value", "contains": "3.86"},
-    {"expect_text": "#result-verdict", "contains": "S/U MA1521 (B-) and GEA1000 (C+)"}
+    {"expect_text": "#result-verdict", "contains": "S/U MA1521 (B-) and GEA1000 (C+)"},
+    {"expect_text": "#result-ungraded", "contains": "Left out: CFG1002 (CS/CU)"}
   ]
 }

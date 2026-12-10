@@ -38,7 +38,7 @@ Screen-record the tool on your phone with a realistic example (see the example i
 | Hook B | YouTube Shorts | /su5 |
 | Hook C | YouTube Shorts | /su6 |
 
-Example inputs for the recording: GPA so far 3.92, graded units 44, S/U left 20; MA1521 C+, GEA1000 B-, CS2030S B+ (untick Can S/U), ES2660 B, CFG1002 A (2 units). Result: 3.97 by S/U-ing three courses, with a note that you'd stay in Merit even with no S/U.
+Example inputs for the recording: GPA so far 3.92, graded units 44, S/U left 20; MA1521 C+, GEA1000 B-, CS2030S B+ (untick S/U?), ES2660 B, and CFG1002 (2 units) set to CS/CU. Result: 3.93 by S/U-ing three courses, a note that you'd stay in Merit at 3.74 with no S/U, and CFG1002 left out because CS/CU courses don't count.
 
 ### Hook A: the deadline
 - **First 2 seconds (said and on screen):** "Results drop on the 22nd. You have until the 24th to S/U. Don't pick the wrong mods."

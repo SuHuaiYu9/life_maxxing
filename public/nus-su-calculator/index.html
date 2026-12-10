@@ -117,6 +117,7 @@
           <p class="result-detail" id="result-detail"></p>
           <p class="result-note" id="result-save" hidden></p>
           <p class="result-warn" id="result-warn" hidden></p>
+          <p class="result-detail" id="result-ungraded" hidden></p>
           <div class="options" id="options"></div>
         </div>
 
@@ -148,9 +149,10 @@
         <p><strong>How many S/U units do I get?</strong> Most students have 32 units. For recent cohorts, 20 of them can be used on courses from your first two years, and if those aren't used up, up to 12 more can be used later (<a href="https://www.comp.nus.edu.sg/wp-content/uploads/2026/07/260714-faculty-briefing-t2610.pdf" rel="noopener">NUS Computing faculty briefing, July 2026</a>). Students with advanced placement credits or prior university study get fewer. EduRec shows your exact number.</p>
         <p><strong>Should I S/U an F?</strong> It removes the F from your GPA, but under the current rules an F becomes a U, and you only earn the units with an S (D and above). If the course is required, you'll still need to pass it later.</p>
         <p><strong>Can I S/U a Semester 1 course during the Semester 2 exercise?</strong> Yes, for eligible courses read earlier in the same academic year that you haven't already decided on. If you include them here, set "GPA so far" to your GPA before those courses.</p>
+        <p><strong>What about CS/CU courses?</strong> Courses graded Completed Satisfactorily or Completed Unsatisfactorily, such as internships and many career courses, carry units but no grade points, and the grading basis isn't your choice (<a href="https://www.nus.edu.sg/registrar/academic-information-policies/non-graduating/academic-structure-grading" rel="noopener">NUS Registrar grading</a>). They never change your GPA or use S/U units. Pick "CS/CU" as the grade, or leave them out.</p>
         <p><strong>Which courses can I S/U?</strong> Generally Level 1000 courses and Level 2000 courses without NUS prerequisites, with exceptions set by each programme. This calculator doesn't check eligibility, so untick anything you can't S/U.</p>
 
-        <p>Last checked: 2026-12-09. Not affiliated with NUS. Always confirm in EduRec before you declare.</p>
+        <p>Last checked: 2026-12-10. Not affiliated with NUS. Always confirm in EduRec before you declare.</p>
       </section>
     </main>
 
@@ -182,6 +184,7 @@
     var MAX_ROWS = 12;
     var START_ROWS = 5;
     var STORE_KEY = 'su-calc-v1';
+    var CSCU = 'CS/CU';
 
     var form = document.getElementById('tool-form');
     var list = document.getElementById('courses');
@@ -195,7 +198,8 @@
       detail: document.getElementById('result-detail'),
       save: document.getElementById('result-save'),
       warn: document.getElementById('result-warn'),
-      options: document.getElementById('options')
+      options: document.getElementById('options'),
+      ungraded: document.getElementById('result-ungraded')
     };
     var rowSeq = 0;
 
@@ -236,6 +240,10 @@
         o.textContent = g[0];
         grade.appendChild(o);
       });
+      var cscu = document.createElement('option');
+      cscu.value = CSCU;
+      cscu.textContent = 'CS/CU';
+      grade.appendChild(cscu);
       grade.value = data.grade || '';
 
       var checkWrap = document.createElement('span');
@@ -245,6 +253,10 @@
       can.className = 'c-can';
       can.checked = data.eligible !== false;
       checkWrap.appendChild(can);
+      // CS/CU courses never count in GPA and can't be S/U'd, so the box doesn't apply.
+      function syncCan() { can.disabled = grade.value === CSCU; }
+      grade.addEventListener('change', syncCan);
+      syncCan();
 
       var remove = document.createElement('button');
       remove.type = 'button';
@@ -400,6 +412,7 @@
       if (!(budget >= 0) || Math.floor(budget) !== budget) return { error: 'S/U units left must be a whole number, 0 or more.', focus: form.suLeft };
 
       var courses = [];
+      var ungraded = [];
       var rows = list.children;
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i];
@@ -409,15 +422,21 @@
         if (!grade && !name) continue;
         var who = name || 'course ' + (i + 1);
         if (!grade) return { error: 'Pick a grade for ' + who + ', or clear that row.', focus: r.querySelector('.c-grade') };
+        if (grade === CSCU) { ungraded.push(who); continue; }
         var units = Number(unitsEl.value);
         if (!(units > 0) || Math.floor(units) !== units || units > 40) {
           return { error: 'Units for ' + who + ' must be a whole number from 1 to 40.', focus: unitsEl };
         }
         courses.push({ name: name, grade: grade, points: POINTS[grade], units: units, eligible: r.querySelector('.c-can').checked });
       }
-      if (!courses.length) return { error: 'Add at least one course with a grade.', focus: list.querySelector('.c-grade') };
+      if (!courses.length) {
+        return {
+          error: ungraded.length ? 'Add at least one course with a letter grade. CS/CU courses don\u2019t affect your GPA.' : 'Add at least one course with a grade.',
+          focus: list.querySelector('.c-grade')
+        };
+      }
 
-      return { past: { units: pastUnits, points: pastGpa * pastUnits }, budget: budget, courses: courses };
+      return { past: { units: pastUnits, points: pastGpa * pastUnits }, budget: budget, courses: courses, ungraded: ungraded };
     }
 
     // ---------- results ----------
@@ -513,6 +532,12 @@
         out.options.appendChild(ol);
       }
 
+      out.ungraded.hidden = !input.ungraded.length;
+      if (input.ungraded.length) {
+        out.ungraded.textContent = 'Left out: ' + joinList(input.ungraded) + ' (CS/CU). ' +
+          (input.ungraded.length === 1 ? 'It doesn\u2019t' : 'They don\u2019t') + ' count towards your GPA or use S/U units.';
+      }
+
       out.box.hidden = false;
 
       var n = courses.length;
@@ -521,7 +546,8 @@
         su_units_used: best.suUnits === 0 ? '0' : best.suUnits <= 4 ? '1-4' : best.suUnits <= 8 ? '5-8' : '9+',
         gpa_improved: best.gpa !== null && none.gpa !== null && best.gpa > none.gpa + EPS,
         band_up: !!(bestBand && noneBand && bestBand.min > noneBand.min),
-        first_semester: input.past.units === 0
+        first_semester: input.past.units === 0,
+        has_cscu: input.ungraded.length > 0
       });
     }
 
