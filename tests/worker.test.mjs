@@ -48,6 +48,13 @@ globalThis.fetch = async () => { throw new Error('network down'); };
 res = await worker.fetch(post(JSON.stringify(ev)), env);
 assert.equal(res.status, 502);
 
+// 3b. Preview copies ("off") accept events but never forward them.
+upstream = [];
+globalThis.fetch = async (url, init) => { upstream.push({ url }); return new Response('ok'); };
+res = await worker.fetch(post(JSON.stringify(ev)), { ...env, POSTHOG_INGEST_HOST: 'off' });
+assert.equal(res.status, 204);
+assert.equal(upstream.length, 0);
+
 // 4. Short links redirect (case and trailing slash insensitive) when any exist.
 const codes = Object.keys(links);
 if (codes.length) {

@@ -44,6 +44,8 @@ async function ingest(request, env) {
   });
 
   const host = env.POSTHOG_INGEST_HOST || 'us.i.posthog.com';
+  if (host === 'off') return new Response(null, { status: 204 }); // preview copies: accept and drop
+
   try {
     const res = await fetch(`https://${host}/i/v0/e/`, {
       method: 'POST',

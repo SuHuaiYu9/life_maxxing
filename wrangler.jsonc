@@ -13,5 +13,12 @@
   "vars": {
     // "us.i.posthog.com" for PostHog US Cloud, "eu.i.posthog.com" for EU Cloud.
     "POSTHOG_INGEST_HOST": "us.i.posthog.com"
+  },
+  // Preview copies built for pull requests. "off" drops analytics so reviewing a
+  // tool doesn't count as real visitors.
+  "previews": {
+    "vars": {
+      "POSTHOG_INGEST_HOST": "off"
+    }
   }
 }
