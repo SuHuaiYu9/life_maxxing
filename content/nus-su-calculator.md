@@ -5,14 +5,17 @@ Created: 2026-12-09
 
 ## Timing
 
-Semester 1 results come out **Tue 22 Dec 2026** and the S/U exercise closes **Thu 24 Dec, 6pm** ([FASS list of important events](https://fass.nus.edu.sg/wp-content/uploads/2026/04/AY2026-2027-Sem-1-List-of-Impt-Events-for-Returning-Students_21apr26.pdf)). Nearly all demand lands in those three days.
+Semester 1 results come out **Tue 22 Dec 2026** and the S/U exercise closes **Thu 24 Dec, 6pm** ([FASS list of important events](https://fass.nus.edu.sg/wp-content/uploads/2026/04/AY2026-2027-Sem-1-List-of-Impt-Events-for-Returning-Students_21apr26.pdf)). Nearly all usage lands in those three days; posts before then build awareness.
 
-- **19–21 Dec:** post the videos (anticipation: "results drop Tuesday").
-- **22 Dec morning:** Telegram and Reddit posts, reply to every S/U question thread.
-- **23–24 Dec:** reply in threads only; no new posts.
+- **Sat 12 Dec:** MVP live.
+- **Sat 12 – Mon 14 Dec:** 5–10 NUS friends test it with last semester's grades and use the feedback box. Claude iterates Monday night.
+- **By Wed 16 Dec:** final tested version, real domain live, short links tested on a phone.
+- **16–18 Dec:** videos go out. Frame them as "save this for results day" so people bookmark it.
+- **Tue 22 Dec morning:** Telegram and r/nus posts, plus a short "results are out, here's the tool" video. Reply to every S/U question thread.
+- **23–24 Dec:** replies only; no new posts.
 - Next window: Semester 2 results on 1 Jun 2027, S/U exercise 1–3 Jun.
 
-The 14-day trial is mostly decided by 22–24 Dec. Judge this tool on that spike and on whether people come back in June.
+Most usage happens 22–24 Dec, which is also when the 14-day trial gets decided. Judge this tool on that spike and on whether people come back in June.
 
 ## Who it's for and where they are
 
@@ -77,7 +80,7 @@ r/nus: check the sidebar rules before posting. Say you made it. Answer the quest
 ## Posting checklist
 - [ ] Merged and live at the tool URL
 - [ ] Domain bought and short links tested on a phone (or "link in bio" set up)
-- [ ] Posted: TikTok A / B / C (19–21 Dec)
-- [ ] Posted: Shorts A / B / C (19–21 Dec)
+- [ ] Posted: TikTok A / B / C (16–18 Dec)
+- [ ] Posted: Shorts A / B / C (16–18 Dec)
 - [ ] Posted: Telegram chats (22 Dec, list which)
 - [ ] Posted: r/nus (22 Dec)
