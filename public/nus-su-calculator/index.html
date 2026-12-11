@@ -58,6 +58,15 @@
     .options ol { margin: 0; padding-left: 1.25rem; }
     .options li { margin-bottom: 0.4rem; }
     .options .gpa { font: 700 1.0625rem/1 var(--display); font-variant-numeric: tabular-nums; }
+    .baseline { margin: 0 0 0.6rem; padding: 0.6rem 0.8rem; background: #eef1f5; border-radius: var(--radius-control); }
+    .baseline-label { color: var(--muted); }
+    .options-empty { margin: 0; color: var(--muted); }
+    .pager { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.5rem; }
+    .pager-range { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pager-btn { min-width: 48px; padding: 0.4rem 0.9rem; font-size: 1.5rem; line-height: 1; }
+    .pager-btn:disabled, .pager-btn:disabled:hover {
+      color: var(--ink); background: transparent; border-color: var(--line); opacity: 0.45; cursor: not-allowed;
+    }
 
     .grade-table { border-collapse: collapse; margin: 0.5rem 0 1rem; }
     .grade-table th, .grade-table td { padding: 0.3rem 0.9rem 0.3rem 0; text-align: left; border-bottom: 1px solid var(--line); }
@@ -382,7 +391,9 @@
       return a.su.length < b.su.length;
     }
 
-    function fmt(gpa) { return gpa === null ? 'no GPA yet' : gpa.toFixed(2); }
+    // Round half up on the decimal value; the tiny nudge stops float noise (2.4649999… for 2.465) rounding down.
+    function round2(x) { return (Math.round(x * 100 + 1e-7) / 100).toFixed(2); }
+    function fmt(gpa) { return gpa === null ? 'no GPA yet' : round2(gpa); }
 
     function describe(option, courses) {
       if (!option.su.length) return 'No S/U';
@@ -442,6 +453,115 @@
       return { past: { units: pastUnits, points: pastGpa * pastUnits }, budget: budget, courses: courses, ungraded: ungraded };
     }
 
+    // ---------- options list: baseline pinned, 5 per page ----------
+    var PAGE_SIZE = 5;
+    var pager = { list: [], courses: [], page: 0 };
+
+    function optionText(o, courses) {
+      var b = bandOf(o.gpa);
+      return ' ' + (b ? b.name : '') + '. ' + describe(o, courses) + (o.su.length ? ' (' + o.suUnits + ' units)' : '') + '.';
+    }
+    function gpaSpan(gpa) {
+      var g = document.createElement('span');
+      g.className = 'gpa';
+      g.textContent = fmt(gpa);
+      return g;
+    }
+
+    function renderOptions(list, none, courses) {
+      pager.list = list;
+      pager.courses = courses;
+      pager.page = 0;
+      out.options.innerHTML = '';
+
+      var h = document.createElement('h3');
+      h.textContent = 'Your options';
+      out.options.appendChild(h);
+
+      var base = document.createElement('p');
+      base.className = 'baseline';
+      var label = document.createElement('span');
+      label.className = 'baseline-label';
+      label.textContent = 'Baseline, no S/U: ';
+      base.appendChild(label);
+      base.appendChild(gpaSpan(none.gpa));
+      var nb = bandOf(none.gpa);
+      base.appendChild(document.createTextNode(nb ? ' ' + nb.name + '.' : ''));
+      out.options.appendChild(base);
+
+      if (!list.length) {
+        var empty = document.createElement('p');
+        empty.className = 'options-empty';
+        empty.textContent = 'No S/U combination beats the baseline.';
+        out.options.appendChild(empty);
+        return;
+      }
+
+      var ol = document.createElement('ol');
+      ol.id = 'options-list';
+      out.options.appendChild(ol);
+
+      if (list.length > PAGE_SIZE) {
+        var nav = document.createElement('div');
+        nav.className = 'pager';
+        var prev = document.createElement('button');
+        prev.type = 'button';
+        prev.className = 'btn btn-quiet pager-btn';
+        prev.id = 'options-prev';
+        prev.textContent = '\u2039';
+        prev.setAttribute('aria-label', 'Previous ' + PAGE_SIZE + ' options');
+        prev.setAttribute('aria-controls', 'options-list');
+        var range = document.createElement('p');
+        range.className = 'pager-range';
+        range.id = 'options-range';
+        range.setAttribute('aria-live', 'polite');
+        var next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'btn btn-quiet pager-btn';
+        next.id = 'options-next';
+        next.textContent = '\u203a';
+        next.setAttribute('aria-label', 'Next ' + PAGE_SIZE + ' options');
+        next.setAttribute('aria-controls', 'options-list');
+        prev.addEventListener('click', function () { goTo(pager.page - 1); });
+        next.addEventListener('click', function () { goTo(pager.page + 1); });
+        nav.appendChild(prev);
+        nav.appendChild(range);
+        nav.appendChild(next);
+        out.options.appendChild(nav);
+      }
+      drawPage();
+    }
+
+    function pageCount() { return Math.max(1, Math.ceil(pager.list.length / PAGE_SIZE)); }
+
+    function goTo(page) {
+      if (page < 0 || page >= pageCount() || page === pager.page) return;
+      pager.page = page;
+      drawPage();
+      Tool.event('options_page', { page: page + 1 <= 5 ? String(page + 1) : '6+' });
+    }
+
+    function drawPage() {
+      var ol = document.getElementById('options-list');
+      if (!ol) return;
+      var from = pager.page * PAGE_SIZE;
+      var items = pager.list.slice(from, from + PAGE_SIZE);
+      ol.innerHTML = '';
+      ol.start = from + 1;
+      items.forEach(function (o) {
+        var li = document.createElement('li');
+        li.appendChild(gpaSpan(o.gpa));
+        li.appendChild(document.createTextNode(optionText(o, pager.courses)));
+        ol.appendChild(li);
+      });
+      var range = document.getElementById('options-range');
+      if (range) {
+        range.textContent = (from + 1) + '\u2013' + (from + items.length) + ' of ' + pager.list.length;
+        document.getElementById('options-prev').disabled = pager.page === 0;
+        document.getElementById('options-next').disabled = pager.page >= pageCount() - 1;
+      }
+    }
+
     // ---------- results ----------
     function show(input) {
       var courses = input.courses;
@@ -484,7 +604,7 @@
         if (cheapest) {
           out.save.hidden = false;
           out.save.textContent = 'To keep S/U units for later: ' + (cheapest.su.length ? describe(cheapest, courses) : 'skip S/U entirely') +
-            '. You stay in ' + bestBand.name + ' at ' + fmt(cheapest.gpa) + ' (' + (best.gpa - cheapest.gpa).toFixed(2) +
+            '. You stay in ' + bestBand.name + ' at ' + fmt(cheapest.gpa) + ' (' + round2(best.gpa - cheapest.gpa) +
             ' lower) and save ' + (best.suUnits - cheapest.suUnits) + ' units.';
         }
       }
@@ -500,40 +620,16 @@
         }
       }
 
-      // Other options, best first. Skip any that S/U a grade at or above the GPA it ends with:
-      // keeping that course would give the same or a higher GPA for fewer units.
+      // Options: the no-S/U baseline is pinned; every useful S/U combination is paged, best first.
+      // Skip any that S/U a grade at or above the GPA it ends with: keeping that course would give
+      // the same or a higher GPA for fewer units.
       var ranked = options.filter(function (o) {
-        if (o.gpa === null) return false;
+        if (o === none || o.gpa === null || !o.su.length) return false;
         return o.su.every(function (i) { return courses[i].points < o.gpa - EPS; });
       }).sort(function (a, b) {
         return better(a, b) ? -1 : better(b, a) ? 1 : 0;
       });
-      var shown = [];
-      ranked.forEach(function (o) {
-        if (shown.length >= 5) return;
-        var dup = shown.some(function (s) { return Math.abs(s.gpa - o.gpa) < EPS && s.suUnits === o.suUnits; });
-        if (!dup) shown.push(o);
-      });
-      if (shown.indexOf(none) === -1 && none.gpa !== null) shown.push(none);
-      out.options.innerHTML = '';
-      if (shown.length > 1) {
-        var h = document.createElement('h3');
-        h.textContent = 'Your options';
-        var ol = document.createElement('ol');
-        shown.forEach(function (o) {
-          var li = document.createElement('li');
-          var g = document.createElement('span');
-          g.className = 'gpa';
-          g.textContent = fmt(o.gpa);
-          li.appendChild(g);
-          var b = bandOf(o.gpa);
-          li.appendChild(document.createTextNode(' ' + (b ? b.name : '') + '. ' + describe(o, courses) +
-            (o.su.length ? ' (' + o.suUnits + ' units)' : '') + '.'));
-          ol.appendChild(li);
-        });
-        out.options.appendChild(h);
-        out.options.appendChild(ol);
-      }
+      renderOptions(ranked, none, courses);
 
       out.ungraded.hidden = !input.ungraded.length;
       if (input.ungraded.length) {
