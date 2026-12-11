@@ -79,15 +79,17 @@
           <legend>Before these courses</legend>
           <p class="group-hint">Your GPA and graded units before the courses you list below.<br>
           If you are in your first semester, leave both blanks empty.</p>
-          <div class="row">
-            <div class="field">
-              <label for="past-gpa">GPA so far</label>
-              <input id="past-gpa" name="pastGpa" type="number" inputmode="decimal" min="0" max="5" step="0.01" placeholder="3.85">
-            </div>
-            <div class="field">
-              <label for="past-units">Graded units so far</label>
-              <input id="past-units" name="pastUnits" type="number" inputmode="numeric" min="0" step="1" placeholder="40">
-            </div>
+          <div class="field">
+            <label for="past-gpa">GPA so far
+              <span class="hint">e.g. 3.85</span>
+            </label>
+            <input id="past-gpa" name="pastGpa" type="number" inputmode="decimal" min="0" max="5" step="0.01">
+          </div>
+          <div class="field">
+            <label for="past-units">Graded units so far
+              <span class="hint">Units that count in your GPA, so not S/U'd or CS/CU courses (e.g. 40)</span>
+            </label>
+            <input id="past-units" name="pastUnits" type="number" inputmode="numeric" min="0" step="1">
           </div>
         </fieldset>
 
@@ -95,7 +97,7 @@
           <label for="su-left">S/U units you can still use
             <span class="hint">Shown in EduRec. Most students start with 32.</span>
           </label>
-          <input id="su-left" name="suLeft" type="number" inputmode="numeric" min="0" step="1" placeholder="20">
+          <input id="su-left" name="suLeft" type="number" inputmode="numeric" min="0" step="1">
         </div>
 
         <fieldset class="group">
